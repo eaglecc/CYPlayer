@@ -1,0 +1,3 @@
+module components
+PlayerBar 1.0 PlayerBar.qml
+FolderItem 1.0 FolderItem.qml

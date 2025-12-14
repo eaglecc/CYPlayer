@@ -1,7 +1,7 @@
 import QtQuick
 import FluentUI
-import "global"
 import "components"
+import "global"
 
 FluWindow {
     width: 1310
@@ -14,6 +14,12 @@ FluWindow {
     showStayTop: true
     showDark: true
     launchMode: FluWindowType.SingleTask  // 单实例模式
+
+    Component.onCompleted: {
+        // 注册主窗口到全局 AppManager
+        AppManager.mainWindow = this
+        console.log("MainWindow 已注册到 AppManager")
+    }
 
     // 主容器
     Item {

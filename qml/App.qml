@@ -11,7 +11,8 @@ FluLauncher {
         FluTheme.nativeText = true
 
         FluRouter.routes = {
-            "/": "qrc:/qt/qml/CYPlayer/qml/MainWindow.qml"
+            "/": "qrc:/qt/qml/CYPlayer/qml/MainWindow.qml",
+            "/videoPlayer": "qrc:/qt/qml/CYPlayer/qml/pages/VideoPlayerPage.qml"
         }
         FluRouter.navigate("/")
     }

@@ -9,7 +9,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Quick Multimedia)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
@@ -20,13 +20,19 @@ set(QML_FILES
     qml/pages/AboutPage.qml
     qml/pages/SettingsPage.qml
     qml/pages/VideoPage.qml
+    qml/pages/VideoPlayerPage.qml
     qml/global/MenuItems.qml
+    qml/global/AppManager.qml
     qml/components/PlayerBar.qml
     qml/components/FolderItem.qml
 )
 
+# 添加 src 子目录，获取所有源文件
+add_subdirectory(src)
+
 set(SOURCE_FILES
     src/main.cpp
+    ${SRC_FILES}
 )
 
 set(RESOURCES_FILES
@@ -45,6 +51,7 @@ qt_add_qml_module(${PROJECT_NAME}
     # RESOURCE_PREFIX /qt/qml # 默认生成的qrc前缀
     RESOURCES ${RESOURCES_FILES}
     QML_FILES ${QML_FILES}
+    SOURCES src/controller/videocontroller.cpp src/controller/videocontroller.h
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -59,7 +66,7 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
 )
 
 target_link_libraries(${PROJECT_NAME}
-    PRIVATE Qt6::Quick
+    PRIVATE Qt6::Quick Qt6::Multimedia
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
